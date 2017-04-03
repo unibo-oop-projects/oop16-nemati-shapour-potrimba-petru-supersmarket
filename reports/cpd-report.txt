@@ -1,0 +1,95 @@
+Found a 19 line (103 tokens) duplication in the following files: 
+Starting at line 209 of /home/danysk/git/oop16-nemati-shapour-potrimba-petru-supersmarket/src/test/model/BasicModelTest.java
+Starting at line 234 of /home/danysk/git/oop16-nemati-shapour-potrimba-petru-supersmarket/src/test/model/BasicModelTest.java
+
+    public void H_expiresWithinNDaysTest() {
+        buildPasta();
+        buildCarrot();
+        buildSalad();
+        buildBread();
+
+        Model m = new Warehouse();
+        m.addLotto(p);
+        m.addLotto(c);
+        m.addLotto(s);
+        m.addLotto(b);
+
+        DiscountStrategyFactory factory = new DiscountStrategyFactoryImpl();
+
+        Map<Lot, Integer> map = m.getDiscountable(factory.expiresWithinAWeek());
+        assertEquals(2, map.size());
+
+        map = m.getDiscountable(factory.expiresWithinOneDay());
+        assertEquals(1, map.size());
+=====================================================================
+Found a 25 line (97 tokens) duplication in the following files: 
+Starting at line 162 of /home/danysk/git/oop16-nemati-shapour-potrimba-petru-supersmarket/src/test/model/BasicModelTest.java
+Starting at line 186 of /home/danysk/git/oop16-nemati-shapour-potrimba-petru-supersmarket/src/test/model/BasicModelTest.java
+
+    public void F_modifyListOnlyExpiringTest() {
+        buildMilk();
+        buildPasta();
+        buildOnion();
+
+        Model m = new Warehouse();
+        m.addLotto(p);
+        m.addLotto(l);
+        m.addLotto(o);
+
+        ModifyListFactory factory = new ModifyListFactoryImpl();
+
+        List<Lot> x = m.getList(null);
+        assertEquals(3, x.size());
+
+        List<Lot> x2 = m.getList(factory.onlyExpiring());
+        assertEquals(2, x2.size());
+
+    }
+
+    /**
+     * Tests that modifyList objects can also be retrieved from the enum.
+     */
+    @Test
+    public void G_creatingStrategiesWithFactoryTest() {
+=====================================================================
+Found a 9 line (57 tokens) duplication in the following files: 
+Starting at line 126 of /home/danysk/git/oop16-nemati-shapour-potrimba-petru-supersmarket/src/test/controller/BasicControllerTest.java
+Starting at line 62 of /home/danysk/git/oop16-nemati-shapour-potrimba-petru-supersmarket/src/test/model/SerializationTest.java
+
+        lot = new LotBuilder().name("Milk - brand")
+                .checkInDate(new MyCustomDateImpl(2017, 2, 3))
+                .expirationDate(new MyCustomDateImpl(3017, 2, 13))
+                .quantity(36)
+                .pricePerSingleItem(50)
+                .build();
+    }
+
+        private void buildPasta() {
+=====================================================================
+Found a 11 line (57 tokens) duplication in the following files: 
+Starting at line 337 of /home/danysk/git/oop16-nemati-shapour-potrimba-petru-supersmarket/src/test/model/BasicModelTest.java
+Starting at line 64 of /home/danysk/git/oop16-nemati-shapour-potrimba-petru-supersmarket/src/test/model/SerializationTest.java
+
+                .checkInDate(new MyCustomDateImpl(1017,2,3))
+                .expirationDate(new MyCustomDateImpl(3017,2,13))
+                .quantity(36)
+                .pricePerSingleItem(50)
+                .build();
+    }
+
+    private void buildPasta() {
+        p = new LotBuilder()
+                .name("Pasta - brand2")
+                .checkInDate(new MyCustomDateImpl(3017,2,8))
+=====================================================================
+Found a 7 line (54 tokens) duplication in the following files: 
+Starting at line 31 of /home/danysk/git/oop16-nemati-shapour-potrimba-petru-supersmarket/src/model/discountstrategies/ExpiresWithinNDays.java
+Starting at line 21 of /home/danysk/git/oop16-nemati-shapour-potrimba-petru-supersmarket/src/model/discountstrategies/OverFiftyDiscount.java
+
+        Map<Lot, Integer> result = new HashMap<>();
+        List<Lot> qualifiedLots;
+
+        qualifiedLots = lots.stream().filter(l -> l.getExpirationDate().isPresent())
+                        .filter(l -> !l.isOnSale())
+                        .filter(l -> 
+                            (l.getExpirationDate().get().getDifferenceInDays(MyCustomDateImpl.today())
